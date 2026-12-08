@@ -51,6 +51,29 @@
 .wk-tab.on .wk-badge{background:rgba(255,255,255,.24);color:#fff}
 @media(max-width:880px){.wknav-tabs{margin-left:0;width:100%}}
 
+  /* ===== 异常点表格增强 ===== */
+  .abn-table{margin-top:6px}
+  .abn-table th{background:var(--head);font-weight:600;border-bottom:2px solid var(--ink)}
+  .abn-table tbody tr:nth-child(even){background:#fafbfc}
+  .abn-table tbody tr:hover{background:var(--redbg)}
+  .abn-table td{padding:11px 12px;line-height:1.7}
+  .abn-rank{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .abn-rank .pts{margin:0}
+  .abn-rank .lvl{font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+  .lvl.red{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+  .lvl.amber{background:var(--amberbg);color:var(--amber);border:1px solid var(--amber)}
+  .lvl.gray{background:var(--head);color:var(--mute);border:1px solid var(--line)}
+  .abn-title{display:block;font-size:14px;font-weight:700;line-height:1.5}
+  .abn-data .k{display:block;margin:3px 0}
+  .abn-judge{padding:8px 10px 8px 14px;background:var(--panel);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;font-weight:500}
+  .abn-judge .lead{display:block;font-size:11px;font-weight:800;color:var(--red);letter-spacing:.5px;margin-bottom:2px}
+  .abn-judge.hot{background:var(--redbg);border-left-color:var(--red)}
+  .abn-judge.warn{background:var(--amberbg);border-left-color:var(--amber)}
+  .abn-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-right:6px;vertical-align:1px}
+  .abn-tag.red{background:var(--red);color:#fff}
+  .abn-tag.amber{background:var(--amber);color:#fff}
+  .abn-tag.blue{background:var(--blue,#2563eb);color:#fff}
+
 </style>
 </head>
 <body>
@@ -68,49 +91,19 @@
 
 <h2>一、异常点需要关注</h2>
 
-<table>
-  <tr><th style="width:26px">#</th><th style="width:190px">异常点</th><th>关键数据</th><th style="width:250px">判断</th></tr>
-  <tr>
-    <td><span class="pts">1</span></td>
-    <td><b>日本付费问题整体不比全球差，但安卓端更突出</b></td>
-    <td>日本 And <b class="up">36.37%</b> vs 全球 And 30.30%（<b>+6.07pp</b>）；日本 iOS 35.56% vs 全球 iOS 36.8%（<b class="down">−1.24pp</b>）。两端合计口径基本持平。</td>
-    <td>不是"日本付费全面恶化"，是<b>日本安卓单点突出</b>。治理资源应压在日本安卓，不要全端铺开。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">2</span></td>
-    <td><b>价格感知：日本用户对定价更敏感</b></td>
-    <td>日本 And"费用定价过高"<b>21.03%</b>、日本 iOS"费用过高"25.33%（会员 8.89% + 单集 8.00% + 订阅 8.44%）；原文反复出现"周会员 2,000 日元太贵""年会员 28,000 日元""按集付费性价比低"。</td>
-    <td>日本用户拿日区定价跟本地内容体量比，不是跟全球比。价格感知差异是日本付费问题的主因，占付费类近六成。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">3</span></td>
-    <td><b>付费后权益未兑现：日本高于全球，技术干预待验证</b></td>
-    <td>日本 And <b>6.63%</b>（30 条）、日本 iOS 5.78%；全球 iOS 对应项 13.2%（付费后体验不佳，含订阅期缩短/解锁有限/扣费异常）。图像资料标注"1 月技术已集中干预"。</td>
-    <td>日本的问题是"买了看不了/虚拟币不到账"，属兑现链路故障，不是定价问题。1 月干预后 3 月仍占 6%+，需回查干预是否覆盖日区。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">4</span></td>
-    <td><b>广告：日本安卓容忍度更低，日本 iOS 反而低于全球</b></td>
-    <td>日本 And <b class="up">28.77%</b> vs 全球 And 26.30%（+2.47pp）；日本 iOS 21.78% vs 全球 iOS 26.9%（<b class="down">−5.12pp</b>）。日本安卓广告时长过长 9.96%、功能异常 9.96% 并列最高，数量过多 8.85%。</td>
-    <td>日本安卓的问题是"广告太长 + 广告坏了"，不是单纯数量多。日本 iOS 无需加码治理。降时长与修加载/关闭/奖励回调要同时做。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">5</span></td>
-    <td><b>内容质量：日本期待更高，四方面集中</b></td>
-    <td>日本 iOS 内容类 <b>21.28%</b> vs 全球 iOS 18.4%（+2.88pp）；日本 And 19.67% vs 全球 And 21.40%（−1.73pp）。日本两端"内容质量欠佳"分别 12.16% / 13.78%。细分四类：质量欠佳（剧情老套、漏洞、演技差）、类型单一（题材套路、中文内容集中）、内容少（日语量少、更新慢、1 天看完）、翻译质量差（AI 化、影响理解）。</td>
-    <td>日本 iOS 内容诉求更强，日本安卓相对弱。翻译质量差在日本安卓单列 1.77%、iOS 2.67%，是本地化硬伤，非文案润色能解决。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">6</span></td>
-    <td><b>自动续费：日本安卓高于 iOS</b></td>
-    <td>日本 And 自动续费问题 <b>4.42%</b>（20 条）：规则不明确、解约困难、解约后仍扣费；日本 iOS 对应"自动续费不明"1.78%（4 条）。</td>
-    <td>日区安卓续费规则与解约入口需本地化改造。属合规风险，不只是体验问题。</td>
-  </tr>
+<table class="abn-table">
+<tr><th style="width:26px">#</th><th style="width:190px">异常点</th><th>关键数据</th><th style="width:250px">判断</th></tr>
+<tr><td><div class="abn-rank"><span class="pts">1</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>日本付费问题整体不比全球差，但安卓端更突出</b></span></td><td class="abn-data"><span class="k">日本 And <b class="up">36.37%</b> vs 全球 And 30.30%（<b>+6.07pp</b>）；日本 iOS 35.56% vs 全球 iOS 36.8%（<b class="down">−1.24pp</b>）。</span><span class="k">两端合计口径基本持平。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>不是"日本付费全面恶化"，是<b>日本安卓单点突出</b>。治理资源应压在日本安卓，不要全端铺开。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">2</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>价格感知：日本用户对定价更敏感</b></span></td><td class="abn-data"><span class="k">日本 And"费用定价过高"<b>21.03%</b>、日本 iOS"费用过高"25.33%（会员 8.89% + 单集 8.00% + 订阅 8.44%）；原文反复出现"周会员 2,000 日元太贵""年会员 28,000 日元""按集付费性价比低"。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>日本用户拿日区定价跟本地内容体量比，不是跟全球比。价格感知差异是日本付费问题的主因，占付费类近六成。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">3</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>付费后权益未兑现：日本高于全球，技术干预待验证</b></span></td><td class="abn-data"><span class="k">日本 And <b>6.63%</b>（30 条）、日本 iOS 5.78%；全球 iOS 对应项 13.2%（付费后体验不佳，含订阅期缩短/解锁有限/扣费异常）。</span><span class="k">图像资料标注"1 月技术已集中干预"。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>日本的问题是"买了看不了/虚拟币不到账"，属兑现链路故障，不是定价问题。1 月干预后 3 月仍占 6%+，需回查干预是否覆盖日区。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">4</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>广告：日本安卓容忍度更低，日本 iOS 反而低于全球</b></span></td><td class="abn-data"><span class="k">日本 And <b class="up">28.77%</b> vs 全球 And 26.30%（+2.47pp）；日本 iOS 21.78% vs 全球 iOS 26.9%（<b class="down">−5.12pp</b>）。</span><span class="k">日本安卓广告时长过长 9.96%、功能异常 9.96% 并列最高，数量过多 8.85%。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>日本安卓的问题是"广告太长 + 广告坏了"，不是单纯数量多。日本 iOS 无需加码治理。降时长与修加载/关闭/奖励回调要同时做。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">5</span><span class="lvl red">高优先</span></div></td><td><span class="abn-title"><b>内容质量：日本期待更高，四方面集中</b></span></td><td class="abn-data"><span class="k">日本 iOS 内容类 <b>21.28%</b> vs 全球 iOS 18.4%（+2.88pp）；日本 And 19.67% vs 全球 And 21.40%（−1.73pp）。</span><span class="k">日本两端"内容质量欠佳"分别 12.16% / 13.78%。</span><span class="k">细分四类：质量欠佳（剧情老套、漏洞、演技差）、类型单一（题材套路、中文内容集中）、内容少（日语量少、更新慢、1 天看完）、翻译质量差（AI 化、影响理解）。</span></td><td><div class="abn-judge hot"><span class="lead">结论</span><span class="abn-tag red">重点</span>日本 iOS 内容诉求更强，日本安卓相对弱。翻译质量差在日本安卓单列 1.77%、iOS 2.67%，是本地化硬伤，非文案润色能解决。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">6</span><span class="lvl red">高优先</span></div></td><td><span class="abn-title"><b>自动续费：日本安卓高于 iOS</b></span></td><td class="abn-data"><span class="k">日本 And 自动续费问题 <b>4.42%</b>（20 条）：规则不明确、解约困难、解约后仍扣费；日本 iOS 对应"自动续费不明"1.78%（4 条）。</span></td><td><div class="abn-judge hot"><span class="lead">结论</span><span class="abn-tag red">重点</span>日区安卓续费规则与解约入口需本地化改造。属合规风险，不只是体验问题。</div></td></tr>
 </table>
 
 <div class="box"><b>不属于异常：</b>日本双端与全球整体分布相差不大（用户原判断成立）。付费、内容、广告三大类在两端合计口径与全球接近，只有<b>日本安卓付费 +6.07pp</b> 和 <b>日本 iOS 广告 −5.12pp</b> 两处偏差超过 5pp。不要按"日本全面异常"处理。</div>
 
-<h2>二、如何处理</h2>
+<h2>二、处理建议（仅供参考）</h2>
 
 <table>
   <tr><th style="width:90px">优先级</th><th style="width:130px">对应异常</th><th>动作</th><th style="width:150px">验证指标</th></tr>
