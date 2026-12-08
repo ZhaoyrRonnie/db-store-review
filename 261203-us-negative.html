@@ -27,7 +27,10 @@
   summary{cursor:pointer;padding:9px 12px;background:var(--head);font-weight:600}
   details[open] summary{border-bottom:1px solid var(--line)}
   .tblbox{padding:0 10px 10px;overflow-x:auto}
-  .fix{background:var(--redbg);color:var(--red);padding:8px 12px;border-radius:5px;margin:12px 0}
+  .fix{background:var(--redbg);border-left:4px solid var(--red);padding:12px 16px;border-radius:5px;margin:14px 0}
+  .fix .lbl{display:inline-block;font-size:12px;font-weight:800;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+  .fix .kj{font-size:13px;color:var(--sub);line-height:1.7;margin:0 0 10px 0}
+  .fix .jl{font-size:18px;font-weight:800;color:var(--red);line-height:1.55;margin:6px 0 0 0}
 
 /* period switcher */
 .wknav{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.95);
@@ -58,7 +61,10 @@
 <h1>261203-美国差评</h1>
 <div class="meta">Google Play / 美国 / 2026年12月 ｜ 四组分表样本 1,107 / 883 / 2,959 / 2,655 ｜ 占比分母 = 各表三级问题数合计 ｜ 原表无星级、无 iOS、无国家字段</div>
 
-<div class="fix"><b>口径 / 结论：</b>占比分母为各表三级问题数合计；原表无星级、无 iOS、无国家字段。<b>差评主体为广告 + 付费，合计 72.5%–74.8%；异常时段增量来自广告密度，付费类全线回落。</b></div>
+<div class="fix">
+<p class="kj"><span class="lbl">口径</span>占比分母为各表三级问题数合计；原表无星级、无 iOS、无国家字段，仅 Google Play 单端。</p>
+<p class="jl"><span class="lbl">结论</span>差评主体为广告 + 付费，合计 72.5%–74.8%；异常时段增量来自广告密度，付费类全线回落。</p>
+</div>
 
 <h2>一、异常点需要关注</h2>
 
