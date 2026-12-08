@@ -52,6 +52,29 @@
 .wk-tab.on .wk-badge{background:rgba(255,255,255,.24);color:#fff}
 @media(max-width:880px){.wknav-tabs{margin-left:0;width:100%}}
 
+  /* ===== 异常点表格增强 ===== */
+  .abn-table{margin-top:6px}
+  .abn-table th{background:var(--head);font-weight:600;border-bottom:2px solid var(--ink)}
+  .abn-table tbody tr:nth-child(even){background:#fafbfc}
+  .abn-table tbody tr:hover{background:var(--redbg)}
+  .abn-table td{padding:11px 12px;line-height:1.7}
+  .abn-rank{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .abn-rank .pts{margin:0}
+  .abn-rank .lvl{font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+  .lvl.red{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+  .lvl.amber{background:var(--amberbg);color:var(--amber);border:1px solid var(--amber)}
+  .lvl.gray{background:var(--head);color:var(--mute);border:1px solid var(--line)}
+  .abn-title{display:block;font-size:14px;font-weight:700;line-height:1.5}
+  .abn-data .k{display:block;margin:3px 0}
+  .abn-judge{padding:8px 10px 8px 14px;background:var(--panel);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;font-weight:500}
+  .abn-judge .lead{display:block;font-size:11px;font-weight:800;color:var(--red);letter-spacing:.5px;margin-bottom:2px}
+  .abn-judge.hot{background:var(--redbg);border-left-color:var(--red)}
+  .abn-judge.warn{background:var(--amberbg);border-left-color:var(--amber)}
+  .abn-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-right:6px;vertical-align:1px}
+  .abn-tag.red{background:var(--red);color:#fff}
+  .abn-tag.amber{background:var(--amber);color:#fff}
+  .abn-tag.blue{background:var(--blue,#2563eb);color:#fff}
+
 </style>
 </head>
 <body>
@@ -69,49 +92,19 @@
 
 <h2>一、异常点需要关注</h2>
 
-<table>
-  <tr><th style="width:26px">#</th><th style="width:190px">异常点</th><th>关键数据</th><th style="width:250px">判断</th></tr>
-  <tr>
-    <td><span class="pts">1</span></td>
-    <td><b>10 月冲高、11 月回落，12 月未闭合</b></td>
-    <td>GP 1★占比 39.5% → <b class="down">29.9%</b> → <b class="up">42.2%</b> → 34.6%*；4–5★ 48.2% → 58.4% → 47.4% → 50.0%*。AS 1★占比 42.9% → 29.4% → <b class="up">55.6%</b> → 0%*（仅 3 条）；4–5★ 38.1% → 58.8% → 33.3% → 33.3%*。</td>
-    <td>用户说的"下降"在 10→11 月这一区间成立，作为长期趋势不成立。先补 12 月完整数据再定调，别对外说"持续下降"。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">2</span></td>
-    <td><b>11 月回落的主因不是广告，是内容</b></td>
-    <td>差评内部结构 09–10 vs 11–12：广告类 <b class="down">51.5% → 43.6%（−7.9pp）</b>，付费类 28.8% → 27.7%（−1.1pp）；内容质量 <b class="up">4.9% → 7.9%（+3.0pp）</b>，其他 6.7% → 9.9%（+3.2pp）。</td>
-    <td>反直觉但关键：广告抱怨在减少，评分却在跌。新增负面来自"AI 内容泛滥、剧情雷同、缺字幕、客服无响应"。只治广告治不了这次下滑。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">3</span></td>
-    <td><b>双端痛点完全不同</b></td>
-    <td>GP 225 条差评中广告类 <b>56.0%</b>（126 条），付费 21.8%；AS 39 条中付费订阅 <b>66.7%</b>（26 条），广告 5.1%。GP 高频二级：广告体验差 99 / 广告异常 17 / 价格与价值 20；AS 高频：扣费与退款 / 价格与价值 / 支付与权益。</td>
-    <td>GP 治广告，AS 治订阅。两端 KPI 必须分开算，禁止合并成一个"韩国差评率"。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">4</span></td>
-    <td><b>"广告时长 &gt; 内容时长"是 GP 的结构性矛盾</b></td>
-    <td>三级"广告数量过多"55 条（24.4%）、"广告时长过长"32 条（14.2%），合计近三分之一。原声高频："看 2 分钟广告看 20 秒视频""剧 2 小时得看 1 小时广告""每 10 秒弹广告""看广告按钮被锁住诱导付款"。</td>
-    <td>不是广告数量问题，是<b>时长比例失衡 + 广告功能异常</b>（无法跳过、无法关闭、看完不解锁、按钮失效）。降时长与修功能要同时做。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">5</span></td>
-    <td><b>84 条星级与情绪冲突，高星不等于满意</b></td>
-    <td>高星(4–5★)但非 Happy <b>72 条</b>（GP 61 / AS 11），如 5★「广告太多了」却标 Unhappy；低星(1–3★)却 Happy 12 条（多为乱码/误触）。若只看 1–3★，会漏掉 72 条隐性抱怨。</td>
-    <td>差评内容分析采用 <b>Sentiment=Unhappy/Mixed（264 条）</b>，评分趋势才用星级。两套口径分工，不要互相替代。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">6</span></td>
-    <td><b>好评高度泛化，信息量低</b></td>
-    <td>4–5★ 且 Happy 共 153 条，"内容好看/有趣"占 <b>67.3%</b>（103 条，多数是"굿""좋아요"极短泛好评）；剧情有反转仅 3.9%、追剧粘性 2.0%、价格满意 0.7%。</td>
-    <td>别从好评里提炼产品优势——样本说不出具体强项。要做的仍是补差评短板。</td>
-  </tr>
+<table class="abn-table">
+<tr><th style="width:26px">#</th><th style="width:190px">异常点</th><th>关键数据</th><th style="width:250px">判断</th></tr>
+<tr><td><div class="abn-rank"><span class="pts">1</span><span class="lvl gray">口径/数据</span></div></td><td><span class="abn-title"><b>10 月冲高、11 月回落，12 月未闭合</b></span></td><td class="abn-data"><span class="k">GP 1★占比 39.5% → <b class="down">29.9%</b> → <b class="up">42.2%</b> → 34.6%*；4–5★ 48.2% → 58.4% → 47.4% → 50.0%*。</span><span class="k">AS 1★占比 42.9% → 29.4% → <b class="up">55.6%</b> → 0%*（仅 3 条）；4–5★ 38.1% → 58.8% → 33.3% → 33.3%*。</span></td><td><div class="abn-judge "><span class="lead">结论</span><span class="abn-tag blue">说明</span>用户说的"下降"在 10→11 月这一区间成立，作为长期趋势不成立。先补 12 月完整数据再定调，别对外说"持续下降"。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">2</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>11 月回落的主因不是广告，是内容</b></span></td><td class="abn-data"><span class="k">差评内部结构 09–10 vs 11–12：广告类 <b class="down">51.5% → 43.6%（−7.9pp）</b>，付费类 28.8% → 27.7%（−1.1pp）；内容质量 <b class="up">4.9% → 7.9%（+3.0pp）</b>，其他 6.7% → 9.9%（+3.2pp）。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>反直觉但关键：广告抱怨在减少，评分却在跌。新增负面来自"AI 内容泛滥、剧情雷同、缺字幕、客服无响应"。只治广告治不了这次下滑。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">3</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>双端痛点完全不同</b></span></td><td class="abn-data"><span class="k">GP 225 条差评中广告类 <b>56.0%</b>（126 条），付费 21.8%；AS 39 条中付费订阅 <b>66.7%</b>（26 条），广告 5.1%。</span><span class="k">GP 高频二级：广告体验差 99 / 广告异常 17 / 价格与价值 20；AS 高频：扣费与退款 / 价格与价值 / 支付与权益。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>GP 治广告，AS 治订阅。两端 KPI 必须分开算，禁止合并成一个"韩国差评率"。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">4</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>"广告时长 &gt; 内容时长"是 GP 的结构性矛盾</b></span></td><td class="abn-data"><span class="k">三级"广告数量过多"55 条（24.4%）、"广告时长过长"32 条（14.2%），合计近三分之一。</span><span class="k">原声高频："看 2 分钟广告看 20 秒视频""剧 2 小时得看 1 小时广告""每 10 秒弹广告""看广告按钮被锁住诱导付款"。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>不是广告数量问题，是<b>时长比例失衡 + 广告功能异常</b>（无法跳过、无法关闭、看完不解锁、按钮失效）。降时长与修功能要同时做。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">5</span><span class="lvl gray">口径/数据</span></div></td><td><span class="abn-title"><b>84 条星级与情绪冲突，高星不等于满意</b></span></td><td class="abn-data"><span class="k">高星(4–5★)但非 Happy <b>72 条</b>（GP 61 / AS 11），如 5★「广告太多了」却标 Unhappy；低星(1–3★)却 Happy 12 条（多为乱码/误触）。</span><span class="k">若只看 1–3★，会漏掉 72 条隐性抱怨。</span></td><td><div class="abn-judge "><span class="lead">结论</span><span class="abn-tag blue">说明</span>差评内容分析采用 <b>Sentiment=Unhappy/Mixed（264 条）</b>，评分趋势才用星级。两套口径分工，不要互相替代。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">6</span><span class="lvl gray">口径/数据</span></div></td><td><span class="abn-title"><b>好评高度泛化，信息量低</b></span></td><td class="abn-data"><span class="k">4–5★ 且 Happy 共 153 条，"内容好看/有趣"占 <b>67.3%</b>（103 条，多数是"굿""좋아요"极短泛好评）；剧情有反转仅 3.9%、追剧粘性 2.0%、价格满意 0.7%。</span></td><td><div class="abn-judge "><span class="lead">结论</span><span class="abn-tag blue">说明</span>别从好评里提炼产品优势——样本说不出具体强项。要做的仍是补差评短板。</div></td></tr>
 </table>
 
 <div class="box"><b>数据边界：</b>12 月 GP 仅到 12-06（26 条）、AS 仅到 12-05（3 条），评论量同步下滑（GP 137→116→26）部分是采集窗口未闭合。清洗后有效样本 372 条（GP 325 / AS 47）；剔除 7 条非韩语乱码、53 条超短噪音、11 条重复正文。GP 的 Title 列整列为空，属结构性缺失。</div>
 
-<h2>二、如何处理</h2>
+<h2>二、处理建议（仅供参考）</h2>
 
 <table>
   <tr><th style="width:90px">优先级</th><th style="width:130px">对应异常</th><th>动作</th><th style="width:150px">验证指标</th></tr>
