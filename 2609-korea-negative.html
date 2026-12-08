@@ -55,7 +55,7 @@
 </style>
 </head>
 <body>
-<div class="wknav"><div class="wknav-inner"><div class="wknav-brand">DB商店评论分析</div><div class="wknav-tabs"><a class="wk-tab" href="index.html" title="总入口 / 报告索引"><span class="t">总览</span></a><a class="wk-tab on" href="2609-korea-negative.html" title="双端 / 韩国 / 2026年12月"><span class="t">20261208-韩国差评<span class="wk-badge">最新</span></span></a><a class="wk-tab" href="261203-us-negative.html" title="Google Play / 美国 / 2026年12月"><span class="t">261203-美国差评</span></a><a class="wk-tab" href="261016-jpidvn-negative.html" title="双端 / 日本·印尼·越南 / 2026年10月"><span class="t">261016-日印越差评</span></a><a class="wk-tab" href="2503-japan-negative.html" title="双端 / 日本 vs 全球 / 2025年3月"><span class="t">250312-日本差评</span></a></div></div></div>
+<div class="wknav"><div class="wknav-inner"><div class="wknav-brand">DB商店评论分析</div><div class="wknav-tabs"><a class="wk-tab" href="261203-us-negative.html" title="Google Play / 美国 / 2026年12月"><span class="t">261203-美国差评<span class="wk-badge">最新</span></span></a><a class="wk-tab" href="261016-jpidvn-negative.html" title="双端 / 日本·印尼·越南 / 2026年10月"><span class="t">261016-日印越差评</span></a><a class="wk-tab on" href="2609-korea-negative.html" title="双端 / 韩国 / 2026年9-12月"><span class="t">20261208-韩国差评</span></a><a class="wk-tab" href="2503-japan-negative.html" title="双端 / 日本 vs 全球 / 2025年3月"><span class="t">250312-日本差评</span></a><a class="wk-tab" href="index.html" title="总入口"><span class="t">总览</span></a></div></div></div>
 
 <div class="wrap">
 
@@ -180,6 +180,8 @@
 <p class="small">* 12 月为不完整月份：GP 止于 12-06、AS 止于 12-05（仅 3 条）。AS 12 月 1★占比 0% 属小样本偶然，不可解读为改善。</p>
 
 
+<details><summary>展开查看：结构化占比表（月度趋势 + GP/AS 端→一级→二级→三级）</summary>
+<div class="tblbox">
 <p class="small">口径：差评 = Sentiment 为 Unhappy / Mixed，共 264 条（GP 225 / AS 39）。占比分母 = 该端差评总数；月度对比为 09–10 月 vs 11–12 月（12 月未闭合已并入后段）。三级标签已按规范字典归一（143 个自拟标签 → 49 个标准三级），层级按「端 → 一级 → 二级 → 三级」展开，一级/二级占比只在首行填写。</p>
 <h3>2. 月度趋势：一级标签占比变化（09–10 vs 11–12）</h3>
 <div class="tblbox"><table>
@@ -273,8 +275,11 @@
 <tr><td class="bl" rowspan="1">广告宣传与实际不符<br><span class="small">1 · 2.6%</span></td><td>推广片段与正片不符</td><td class="n">1</td><td class="n">2.6%</td><td class="n">0</td><td class="n">1</td><td class="n"><span class="up">+10.0pp</span></td></tr>
 <tr><td class="bl" rowspan="1"><b>内容相关问题</b><br><span class="small">1 · 2.6%</span></td><td class="bl" rowspan="1">内容呈现问题<br><span class="small">1 · 2.6%</span></td><td>配音或翻译质量差</td><td class="n">1</td><td class="n">2.6%</td><td class="n">1</td><td class="n">0</td><td class="n"><span class="down">-3.4pp</span></td></tr>
 </table></div>
+</div>
+</details>
 
-<h3>5. 数据清洗清单</h3>
+<details><summary>展开查看：数据清洗清单</summary>
+<div class="tblbox">
 
 <table>
 <tr><th>问题</th><th>Google Play</th><th>App Store</th><th>合计</th></tr>
@@ -288,7 +293,12 @@
 <tr><td class="bl"><b>清洗后有效样本</b></td><td class="n">325</td><td class="n">47</td><td class="n"><b>372</b></td></tr>
 </table>
 
+</div>
+</details>
+
 <details><summary>264 条差评原声翻译与结构化分类（展开查看）</summary>
+<h2>附表：264 条差评原声翻译与结构化分类（点击展开）</h2>
+<p class="small">差评口径 = Sentiment 为 Unhappy / Mixed。按平台、日期升序，序号 GP-001～225、AS-001～039。韩语原文完整保留，中文译文逐条翻译。高星但 Unhappy 的条目按内容主诉归类，不按星级剔除。</p>
 
 <style>
 .krfilter{background:var(--bg2,#f6f7f9);border:1px solid var(--line,#d8dce3);border-radius:5px;padding:10px 12px;margin:10px 0 12px}
@@ -301,12 +311,12 @@
 </style>
 
 <div class="krfilter"><div class="row">
-<select id="kf_l1"><option value="">全部一级</option></select>
-<select id="kf_l2"><option value="">全部二级</option></select>
-<select id="kf_l3"><option value="">全部三级</option></select>
-<select id="kf_plat"><option value="">全部平台</option></select>
-<select id="kf_star"><option value="">全部星级</option></select>
-<select id="kf_emo"><option value="">全部情绪</option></select>
+<select id="kf_l1"><option value="">全部一级</option><option value="产品功能体验相关问题">产品功能体验相关问题</option><option value="付费相关问题">付费相关问题</option><option value="其他">其他</option><option value="内容相关问题">内容相关问题</option><option value="广告相关问题">广告相关问题</option><option value="应用性能相关问题">应用性能相关问题</option></select>
+<select id="kf_l2"><option value="">全部二级</option><option value="付费解锁门槛问题">付费解锁门槛问题</option><option value="付费预期与宣传不符">付费预期与宣传不符</option><option value="价格与价值问题">价格与价值问题</option><option value="内容供给与更新问题">内容供给与更新问题</option><option value="内容呈现问题">内容呈现问题</option><option value="功能与操作体验">功能与操作体验</option><option value="安全与信任问题">安全与信任问题</option><option value="安装与更新问题">安装与更新问题</option><option value="客服与售后问题">客服与售后问题</option><option value="广告体验差">广告体验差</option><option value="广告内容问题">广告内容问题</option><option value="广告宣传与实际不符">广告宣传与实际不符</option><option value="广告异常">广告异常</option><option value="扣费与退款问题">扣费与退款问题</option><option value="播放异常">播放异常</option><option value="支付与权益问题">支付与权益问题</option><option value="故事质量问题">故事质量问题</option><option value="无明确负面反馈">无明确负面反馈</option><option value="稳定性问题">稳定性问题</option><option value="竞品比较反馈">竞品比较反馈</option><option value="笼统负面反馈">笼统负面反馈</option><option value="账号与登录">账号与登录</option></select>
+<select id="kf_l3"><option value="">全部三级</option><option value="不喜欢AI制作或认为AI剧过多">不喜欢AI制作或认为AI剧过多</option><option value="不能跳过已看片段或自由选集">不能跳过已看片段或自由选集</option><option value="与竞品比较后体验较差">与竞品比较后体验较差</option><option value="付费解锁门槛过高">付费解锁门槛过高</option><option value="价格与内容价值不匹配">价格与内容价值不匹配</option><option value="价格过高，未指明订阅">价格过高，未指明订阅</option><option value="任务要求或奖励规则不清">任务要求或奖励规则不清</option><option value="会员权益提前失效">会员权益提前失效</option><option value="免费解锁或激励广告次数受限">免费解锁或激励广告次数受限</option><option value="内容更新慢">内容更新慢</option><option value="切换下一集时跳回已看剧集">切换下一集时跳回已看剧集</option><option value="剧情或人物塑造欠佳">剧情或人物塑造欠佳</option><option value="剧情老套无新意">剧情老套无新意</option><option value="单集时长过短">单集时长过短</option><option value="反感观看广告，未说明具体原因">反感观看广告，未说明具体原因</option><option value="安装或启动失败">安装或启动失败</option><option value="客服响应慢或未解决问题">客服响应慢或未解决问题</option><option value="宣传与实际不符，未说明细节">宣传与实际不符，未说明细节</option><option value="宣传免费或无广告，实际需看广告">宣传免费或无广告，实际需看广告</option><option value="对自动续费或续费提醒不满">对自动续费或续费提醒不满</option><option value="广告倒计时与实际等待不符">广告倒计时与实际等待不符</option><option value="广告含性暗示内容">广告含性暗示内容</option><option value="广告播放卡死或反复报错">广告播放卡死或反复报错</option><option value="广告数量过多">广告数量过多</option><option value="广告无法关闭、跳过或返回">广告无法关闭、跳过或返回</option><option value="广告时长过长">广告时长过长</option><option value="广告频次过高或频繁打断">广告频次过高或频繁打断</option><option value="应用运行异常，未说明具体表现">应用运行异常，未说明具体表现</option><option value="推广片段与正片不符">推广片段与正片不符</option><option value="播放中断或无法继续">播放中断或无法继续</option><option value="播放卡顿或闪退">播放卡顿或闪退</option><option value="支付后权益未到账或无法使用">支付后权益未到账或无法使用</option><option value="未说明具体问题">未说明具体问题</option><option value="正向、中性或无法解读">正向、中性或无法解读</option><option value="界面语言无法切换">界面语言无法切换</option><option value="登录、认证或退出失败">登录、认证或退出失败</option><option value="看完广告未解锁剧集或未发放奖励">看完广告未解锁剧集或未发放奖励</option><option value="缺少所需功能">缺少所需功能</option><option value="缺少目标语言配音或字幕">缺少目标语言配音或字幕</option><option value="虚假免费宣传诱导付费">虚假免费宣传诱导付费</option><option value="视频无法正常播放">视频无法正常播放</option><option value="订阅价格过高">订阅价格过高</option><option value="质疑广告宣传失实，未说明具体承诺">质疑广告宣传失实，未说明具体承诺</option><option value="质疑负面评论被删除">质疑负面评论被删除</option><option value="退款或取消订阅困难及相关诉求">退款或取消订阅困难及相关诉求</option><option value="通知或权限提示干扰观看">通知或权限提示干扰观看</option><option value="配音或翻译质量差">配音或翻译质量差</option><option value="重复或未授权扣费">重复或未授权扣费</option><option value="隐私或账户安全担忧">隐私或账户安全担忧</option></select>
+<select id="kf_plat"><option value="">全部平台</option><option value="AS">AS</option><option value="GP">GP</option></select>
+<select id="kf_star"><option value="">全部星级</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+<select id="kf_emo"><option value="">全部情绪</option><option value="Mixed">Mixed</option><option value="Unhappy">Unhappy</option></select>
 <input id="kf_kw" type="text" placeholder="搜索韩语原文 / 中文译文">
 <button id="kf_reset" type="button">重置</button>
 <span class="cnt" id="kf_cnt"></span></div>
@@ -593,35 +603,33 @@
   if(!tb) return;
   var body=tb.tBodies[0];
   var rows=Array.prototype.slice.call(body.rows);
-  var fields=['l1','l2','l3','plat','star','emo'];
-  var sels={};
-  fields.forEach(function(f){
-    var el=document.getElementById('kf_'+f);
-    if(!el) return;
-    sels[f]=el;
-    var vals={};
-    rows.forEach(function(r){var c=r.cells;var v=(c[f].getAttribute('data-v')||c[f].textContent).trim();vals[v]=1;});
-    Object.keys(vals).sort().forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});
+  // id 与表格列索引对应：一级0 二级1 三级2 平台3 星级4 情绪5；原文6 译文7
+  var fields=[['l1',0],['l2',1],['l3',2],['plat',3],['star',4],['emo',5]];
+  var sels=[];
+  fields.forEach(function(pair){
+    var el=document.getElementById('kf_'+pair[0]);
+    sels.push({el:el,col:pair[1]});
   });
   var kw=document.getElementById('kf_kw');
   var cnt=document.getElementById('kf_cnt');
+  function cellVal(r,i){var c=r.cells[i];return ((c&&c.getAttribute('data-v'))||(c&&c.textContent)||'').trim();}
   function apply(){
     var n=0;
     rows.forEach(function(r){
-      var ok=fields.every(function(f){var el=sels[f];return !el||!el.value||el.value===(r.cells[f].getAttribute('data-v')||r.cells[f].textContent).trim();});
+      var ok=sels.every(function(s){return !s.el||!s.el.value||s.el.value===cellVal(r,s.col);});
       if(ok&&kw){
         var q=kw.value.trim().toLowerCase();
-        if(q){var t=(r.cells[6].textContent+' '+r.cells[7].textContent).toLowerCase();if(t.indexOf(q)<0) ok=false;}
+        if(q){var t=(cellVal(r,6)+' '+cellVal(r,7)).toLowerCase();if(t.indexOf(q)<0) ok=false;}
       }
       r.style.display=ok?'':'none';
       if(ok) n++;
     });
     if(cnt) cnt.textContent='显示 '+n+' / '+rows.length+' 条';
   }
-  fields.forEach(function(f){if(sels[f]) sels[f].addEventListener('change',apply);});
+  sels.forEach(function(s){if(s.el) s.el.addEventListener('change',apply);});
   if(kw) kw.addEventListener('input',apply);
   var rst=document.getElementById('kf_reset');
-  if(rst) rst.addEventListener('click',function(){fields.forEach(function(f){if(sels[f]) sels[f].value='';});if(kw) kw.value='';apply();});
+  if(rst) rst.addEventListener('click',function(){sels.forEach(function(s){if(s.el) s.el.value='';});if(kw) kw.value='';apply();});
   apply();
 })();
 </script>
@@ -630,7 +638,6 @@
 
 <h2>附录：规范标签字典（6 一级 / 24 二级 / 112 三级）</h2>
 <p class="small">本期原 Tags 为英文扁平多标签（GP 空值 119 条、AS 4 条），分类按评论主诉单归类，不重复计数。完整 6/24/112 字典见附录。</p>
-
 <details><summary>① 应用性能相关问题（5 二级 / 15 三级）</summary><div class="tblbox">
 <table>
 <tr><th style="width:150px">二级标签</th><th>三级标签</th></tr>
@@ -690,7 +697,6 @@
 <tr><td class="bl">客服与售后问题</td><td>客服响应慢或未解决问题</td></tr>
 </table>
 </div></details>
-
 
 </div>
 </body>
