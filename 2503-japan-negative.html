@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2503-日本差评</title>
+<style>
+  :root{--ink:#111827;--sub:#4b5563;--mute:#6b7280;--line:#e5e7eb;--bg:#fff;--panel:#f9fafb;--head:#f3f4f6;--red:#dc2626;--redbg:#fef2f2;--green:#059669;--amber:#d97706;--amberbg:#fffbeb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.65}
+  .wrap{max-width:1160px;margin:0 auto;padding:32px 28px 70px}
+  h1{font-size:24px;margin:0 0 6px}
+  h2{font-size:18px;margin:32px 0 12px;padding-left:10px;border-left:4px solid var(--ink)}
+  h3{font-size:15px;margin:20px 0 8px}
+  .meta{color:var(--mute);font-size:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--head);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.bl{background:var(--panel)}
+  .up{color:var(--red);font-weight:600}
+  .down{color:var(--green);font-weight:600}
+  .pts{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;background:var(--ink);color:#fff;border-radius:50%;font-size:12px;margin-right:6px}
+  .box{border-left:4px solid var(--amber);background:var(--amberbg);padding:10px 14px;margin:14px 0}
+  .small{font-size:12px;color:var(--mute)}
+  details{margin:8px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  summary{cursor:pointer;padding:9px 12px;background:var(--head);font-weight:600}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .tblbox{padding:0 10px 10px;overflow-x:auto}
+  .fix{background:var(--redbg);color:var(--red);padding:8px 12px;border-radius:5px;margin:12px 0}
+
+/* period switcher */
+.wknav{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.95);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #e5e7eb}
+.wknav-inner{max-width:1380px;margin:0 auto;padding:9px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wknav-brand{font-size:13px;font-weight:800;letter-spacing:-.01em;color:#111827;white-space:nowrap}
+.wknav-brand em{font-style:normal;color:#2563eb}
+.wknav-tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.wknav-tabs::-webkit-scrollbar{height:5px}
+.wknav-tabs::-webkit-scrollbar-thumb{background:#d0d5dd;border-radius:3px}
+.wk-tab{display:block;padding:6px 10px;border:1px solid #e5e7eb;border-radius:9px;background:#fff;
+ text-decoration:none;color:#111827;line-height:1.3;white-space:nowrap;transition:all .14s;flex:0 0 auto}
+.wk-tab:hover{border-color:#2563eb;background:#f7faff}
+.wk-tab.on{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.24)}
+.wk-tab .t{display:block;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.wk-badge{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;
+ background:#fef2f2;color:#dc2626;margin-left:5px;vertical-align:1px}
+.wk-tab.on .wk-badge{background:rgba(255,255,255,.24);color:#fff}
+@media(max-width:880px){.wknav-tabs{margin-left:0;width:100%}}
+
+</style>
+</head>
+<body>
+<div class="wknav"><div class="wknav-inner"><div class="wknav-brand">DB商店评论分析</div><div class="wknav-tabs"><a class="wk-tab" href="261203-us-negative.html" title="Google Play / 美国 / 2026年12月"><span class="t">261203-美国差评<span class="wk-badge">最新</span></span></a><a class="wk-tab" href="261016-jpidvn-negative.html" title="双端 / 日本·印尼·越南 / 2026年10月"><span class="t">261016-日印越差评</span></a><a class="wk-tab on" href="2503-japan-negative.html" title="双端 / 日本 vs 全球 / 2025年3月"><span class="t">2503-日本差评</span></a><a class="wk-tab" href="index.html" title="总入口"><span class="t">总览</span></a></div></div></div>
+
+<div class="wrap">
+
+<h1>2503-日本差评</h1>
+<div class="meta">2025年3月 ｜ 日本安卓 / 日本 iOS vs 全球安卓 / 全球 iOS ｜ 四张原表（图片）结构化转录 ｜ 无星级字段，占比沿用原表口径</div>
+
+<div class="fix"><b>数据边界：</b>本期数据来源为 2025 年 3 月的 4 张截图，非结构化 Excel。全球安卓表<b>只有一级分类</b>，无二级/三级细分；日本双端与全球 iOS 有三级细分，但各表分母不同（日本 iOS 约 225 条、日本安卓约 454 条）。跨表比较只看<b>占比</b>，不看绝对数量。颗粒度低于上两期，结论按可支撑范围给出。</div>
+
+<h2>一、异常点需要关注</h2>
+
+<table>
+  <tr><th style="width:26px">#</th><th style="width:190px">异常点</th><th>关键数据</th><th style="width:250px">判断</th></tr>
+  <tr>
+    <td><span class="pts">1</span></td>
+    <td><b>日本付费问题整体不比全球差，但安卓端更突出</b></td>
+    <td>日本 And <b class="up">36.37%</b> vs 全球 And 30.30%（<b>+6.07pp</b>）；日本 iOS 35.56% vs 全球 iOS 36.8%（<b class="down">−1.24pp</b>）。两端合计口径基本持平。</td>
+    <td>不是"日本付费全面恶化"，是<b>日本安卓单点突出</b>。治理资源应压在日本安卓，不要全端铺开。</td>
+  </tr>
+  <tr>
+    <td><span class="pts">2</span></td>
+    <td><b>价格感知：日本用户对定价更敏感</b></td>
+    <td>日本 And"费用定价过高"<b>21.03%</b>、日本 iOS"费用过高"25.33%（会员 8.89% + 单集 8.00% + 订阅 8.44%）；原文反复出现"周会员 2,000 日元太贵""年会员 28,000 日元""按集付费性价比低"。</td>
+    <td>日本用户拿日区定价跟本地内容体量比，不是跟全球比。价格感知差异是日本付费问题的主因，占付费类近六成。</td>
+  </tr>
+  <tr>
+    <td><span class="pts">3</span></td>
+    <td><b>付费后权益未兑现：日本高于全球，技术干预待验证</b></td>
+    <td>日本 And <b>6.63%</b>（30 条）、日本 iOS 5.78%；全球 iOS 对应项 13.2%（付费后体验不佳，含订阅期缩短/解锁有限/扣费异常）。图像资料标注"1 月技术已集中干预"。</td>
+    <td>日本的问题是"买了看不了/虚拟币不到账"，属兑现链路故障，不是定价问题。1 月干预后 3 月仍占 6%+，需回查干预是否覆盖日区。</td>
+  </tr>
+  <tr>
+    <td><span class="pts">4</span></td>
+    <td><b>广告：日本安卓容忍度更低，日本 iOS 反而低于全球</b></td>
+    <td>日本 And <b class="up">28.77%</b> vs 全球 And 26.30%（+2.47pp）；日本 iOS 21.78% vs 全球 iOS 26.9%（<b class="down">−5.12pp</b>）。日本安卓广告时长过长 9.96%、功能异常 9.96% 并列最高，数量过多 8.85%。</td>
+    <td>日本安卓的问题是"广告太长 + 广告坏了"，不是单纯数量多。日本 iOS 无需加码治理。降时长与修加载/关闭/奖励回调要同时做。</td>
+  </tr>
+  <tr>
+    <td><span class="pts">5</span></td>
+    <td><b>内容质量：日本期待更高，四方面集中</b></td>
+    <td>日本 iOS 内容类 <b>21.28%</b> vs 全球 iOS 18.4%（+2.88pp）；日本 And 19.67% vs 全球 And 21.40%（−1.73pp）。日本两端"内容质量欠佳"分别 12.16% / 13.78%。细分四类：质量欠佳（剧情老套、漏洞、演技差）、类型单一（题材套路、中文内容集中）、内容少（日语量少、更新慢、1 天看完）、翻译质量差（AI 化、影响理解）。</td>
+    <td>日本 iOS 内容诉求更强，日本安卓相对弱。翻译质量差在日本安卓单列 1.77%、iOS 2.67%，是本地化硬伤，非文案润色能解决。</td>
+  </tr>
+  <tr>
+    <td><span class="pts">6</span></td>
+    <td><b>自动续费：日本安卓高于 iOS</b></td>
+    <td>日本 And 自动续费问题 <b>4.42%</b>（20 条）：规则不明确、解约困难、解约后仍扣费；日本 iOS 对应"自动续费不明"1.78%（4 条）。</td>
+    <td>日区安卓续费规则与解约入口需本地化改造。属合规风险，不只是体验问题。</td>
+  </tr>
+</table>
+
+<div class="box"><b>不属于异常：</b>日本双端与全球整体分布相差不大（用户原判断成立）。付费、内容、广告三大类在两端合计口径与全球接近，只有<b>日本安卓付费 +6.07pp</b> 和 <b>日本 iOS 广告 −5.12pp</b> 两处偏差超过 5pp。不要按"日本全面异常"处理。</div>
+
+<h2>二、如何处理</h2>
+
+<table>
+  <tr><th style="width:90px">优先级</th><th style="width:130px">对应异常</th><th>动作</th><th style="width:150px">验证指标</th></tr>
+  <tr>
+    <td><b class="up">P0 · 立即</b></td>
+    <td>日本安卓付费定价</td>
+    <td>
+      1. 回查日区定价：周会员 2,000–2,250 日元、年会员 28,000 日元、单集 400 日元，对比日区同类短剧 APP 的性价比感知。<br>
+      2. 做<b>日区专属定价 AB</b>：周会员降价或增加权益（更多解锁集数），单独看日本安卓，不与全球混算。<br>
+      3. 订阅页前置说明解锁范围与续费规则，消除"买了看不了"的预期落差。
+    </td>
+    <td>日本安卓付费占比 ≤32%；"费用定价过高" ≤15%；付费转化率</td>
+  </tr>
+  <tr>
+    <td><b class="up">P0 · 立即</b></td>
+    <td>付费权益兑现</td>
+    <td>
+      1. 回查 1 月技术干预范围是否覆盖日区安卓/iOS，核对购买后内容解锁与虚拟币到账链路。<br>
+      2. 加自动补发与客服快速核销，避免"花了钱看不到"升级成差评。<br>
+      3. 日本安卓自动续费：解约入口前置、续费前 24h 提醒、解约后立即停止扣费。
+    </td>
+    <td>"付费后权益未兑现" ≤3%；自动续费投诉 ≤2%；相关工单量</td>
+  </tr>
+  <tr>
+    <td><b>P1 · 本月</b></td>
+    <td>日本安卓广告</td>
+    <td>
+      1. 修广告关闭按钮、加载失败（一直显示"准备中"）、奖励未到账三项功能异常，合计 9.96%。<br>
+      2. 广告时长设硬上限，针对"单个广告超 1 分钟""连续 45 串"明确封顶。<br>
+      3. 日本 iOS 广告占比低于全球，<b>不追加降密度动作</b>，只做通用功能修复。
+    </td>
+    <td>日本安卓广告类占比 ≤25%；广告功能异常 ≤4%；广告时长 P95</td>
+  </tr>
+  <tr>
+    <td><b>P1 · 本月</b></td>
+    <td>日本内容本地化</td>
+    <td>
+      1. 补日语剧集供给与更新频率，解决"1 天看完""新内容更新慢"。<br>
+      2. 题材多元化：减少中文内容集中度，补西班牙语/中南美题材（日本用户明确提到）。<br>
+      3. 翻译质量专项：替换 AI 直译，建立日语母语审校；翻译问题单列埋点追踪。
+    </td>
+    <td>日本 iOS 内容类占比 ≤19%；"翻译质量差" ≤1%；日语剧更新频次</td>
+  </tr>
+  <tr>
+    <td><b>P2 · 随版本</b></td>
+    <td>口径与数据治理</td>
+    <td>本期为图片转录，全球安卓缺二三级细分。下期直接导出结构化表格，统一到 6/24/112 标签字典，补双端 × 国家 × 星级字段，才能做可控的跨期对比。</td>
+    <td>下期数据来源为 Excel；标签一致率 100%</td>
+  </tr>
+</table>
+
+<div class="box"><b>纪律：</b>定价 AB 与广告策略不要在同一版本同时上线。日本安卓两个变量都在 P0，同时改会无法归因。</div>
+
+<h2>三、附件：结构化占比表</h2>
+<p class="small">按四张原表的字段与行顺序铺开。日本安卓 / 日本 iOS / 全球 iOS 为三级结构，全球安卓仅有一级分类 + 主要问题描述。占比沿用原表口径，各表分母不同，跨表只比占比不比数量。</p>
+<details><summary>日本安卓（2025年3月） · 15 行</summary><div class="tblbox"><p class="small">一级占比分母为全表提及次数（约 454 条）；二级/三级占比同分母。</p><table><tr><th style="width:120px">一级标签</th><th style="width:70px">占比</th><th style="width:110px">二级/子问题</th><th style="width:70px">占比</th><th style="width:150px">三级/具体问题</th><th style="width:70px">占比</th><th style="width:55px">数量</th><th>主要问题描述</th></tr><tr><td class="bl">付费相关问题</td><td class="n">36.37%</td><td class="bl">费用定价过高</td><td class="n">21.03%</td><td>费用定价过高</td><td class="n">21.03%</td><td class="n">95</td><td>周会员 2,000–2,250 日元、年会员 28,000 日元；单集付费价格高，看完一部 91 话的剧可购买约 4,000 日元，性价比低</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">付费后权益未兑现</td><td class="n">6.63%</td><td>付费后权益未兑现</td><td class="n">6.63%</td><td class="n">30</td><td>购买作品无法观看；虚拟币未到账（花 400 日元买 30 个虚拟币未成功到账）</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">付费宣传与实际不符</td><td class="n">4.42%</td><td>付费宣传与实际不符</td><td class="n">4.42%</td><td class="n">20</td><td>宣传有免费内容但实际需付费；优惠未兑现（参加 3 周 1,500 日元优惠套餐但 3 天就结束）；付费诱导频繁</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">自动续费问题</td><td class="n">4.42%</td><td>自动续费问题</td><td class="n">4.42%</td><td class="n">20</td><td>自动续费规则不明确（1 周 2,000 日元会员无提示）；解约困难，找不到解约方法或解约后仍扣费</td></tr><tr><td class="bl">广告相关问题</td><td class="n">28.77%</td><td class="bl">广告数量过多</td><td class="n">8.85%</td><td>广告数量过多</td><td class="n">8.85%</td><td class="n">40</td><td>观看中频繁插播广告，严重影响观看体验；启动及切换页面时广告也过多</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">广告时长过长</td><td class="n">9.96%</td><td>广告时长过长</td><td class="n">9.96%</td><td class="n">45</td><td>单个广告时间长，大多 1 分钟以上，加操作等待时间总时长超 1 分 20 秒；连续广告总时长过久多则 45 串</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">广告功能异常</td><td class="n">9.96%</td><td>广告功能异常</td><td class="n">9.96%</td><td class="n">45</td><td>广告无法关闭、想关闭时找不到；广告加载异常一直显示"准备中"无法观看；广告奖励未兑现，看完后虚拟币未增加或减少</td></tr><tr><td class="bl">内容相关问题</td><td class="n">19.67%</td><td class="bl">内容量匮乏</td><td class="n">3.32%</td><td>内容量匮乏</td><td class="n">3.32%</td><td class="n">15</td><td>特定语言（如日语）内容不足，1 天就能看完所有日语作品；新内容更新慢，一直显示新番即将上线</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">内容质量欠佳</td><td class="n">12.16%</td><td>内容质量欠佳</td><td class="n">12.16%</td><td class="n">55</td><td>剧情老套、故事难以猜测、演技尴尬、剧情发展拖沓；短剧节奏缓慢看完一部剧耗时久</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">内容类型单一</td><td class="n">4.20%</td><td>内容类型单一</td><td class="n">4.20%</td><td class="n">19</td><td>地域题材不丰富，多为亚洲题材，缺少中南美西班牙语内容；韩中内容过多易看腻</td></tr><tr><td class="bl">应用性能相关问题</td><td class="n">9.49%</td><td class="bl">稳定性欠佳</td><td class="n">4.42%</td><td>稳定性欠佳</td><td class="n">4.42%</td><td class="n">20</td><td>应用闪退、启动后很快闪退无法播放；视频卡顿，播放时卡顿影响观看</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">功能故障</td><td class="n">5.07%</td><td>功能故障</td><td class="n">5.07%</td><td class="n">23</td><td>登录失败无法操作；广告加载问题，广告无法正常加载一直显示"准备中"</td></tr><tr><td class="bl">其他问题</td><td class="n">5.07%</td><td class="bl">翻译质量差</td><td class="n">1.77%</td><td>翻译质量差</td><td class="n">1.77%</td><td class="n">8</td><td>日语翻译质量低、存在错误，翻译影响对剧情的理解，内容为校园演出水平且翻译错误多</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">操作不便</td><td class="n">1.55%</td><td>操作不便</td><td class="n">1.55%</td><td class="n">7</td><td>操作流程繁琐，观看过程需看大量广告或视频；不付费无法观看后续，且价格让人恶心、操作体验差</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">其他</td><td class="n">1.77%</td><td>其他</td><td class="n">1.77%</td><td class="n">8</td><td>图标常驻问题，关闭应用后图标仍常驻；内容不适，如东京 Debunker 的广告让人恶心；主题更新无提示且扣费</td></tr></table></div></details>
+<details><summary>日本 iOS（2025年3月） · 28 行</summary><div class="tblbox"><p class="small">原表为三级结构（问题分类 / 子问题分类 / 具体问题）。一级占比约 225 条评论为分母。</p><table><tr><th style="width:120px">一级标签</th><th style="width:70px">占比</th><th style="width:110px">二级/子问题</th><th style="width:70px">占比</th><th style="width:150px">三级/具体问题</th><th style="width:70px">占比</th><th style="width:55px">数量</th><th>主要问题描述</th></tr><tr><td class="bl">付费相关问题</td><td class="n">35.56%</td><td class="bl">费用过高</td><td class="n">25.33%</td><td>会员费用高</td><td class="n">8.89%</td><td class="n">20</td><td>用户认为会员费用过高，与所提供服务不匹配，如一周 2,200 日元太贵了</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>单集付费贵</td><td class="n">8.00%</td><td class="n">18</td><td>单集价格高，看完整个剧集花费过大，如"一集很短，但看到最后 100 集左右，用虚拟币观看全部剧集花费太多"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>订阅价格不合理</td><td class="n">8.44%</td><td class="n">19</td><td>订阅价格超出用户预期，性价比低，如一周 2,000 日元太贵了</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">付费后权益未兑现</td><td class="n">5.78%</td><td>购买内容无法观看</td><td class="n">4.00%</td><td class="n">9</td><td>付费后无法观看已购买的作品，如"购买的作品无法观看"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>虚拟币未到账</td><td class="n">1.78%</td><td class="n">4</td><td>花 400 日元购买 30 个虚拟币，但到账延迟，浪费了钱</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">付费宣传与实际不符</td><td class="n">4.44%</td><td>宣传免费实际需付费</td><td class="n">3.11%</td><td class="n">7</td><td>宣传有免费内容，但实际观看需要付费，如"宣传是免费，但一半以上内容需要付费"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>优惠未兑现</td><td class="n">1.33%</td><td class="n">3</td><td>参与优惠活动却未享受到相应优惠，如"参加了 3 周 1,500 日元的优惠套餐，但 3 天就结束了"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">付费诱导频繁</td><td class="n">1.78%</td><td>付费诱导频繁</td><td class="n">1.78%</td><td class="n">4</td><td>观看过程中频繁弹出付费提示，干扰观看体验，如"只能这付费用解锁观看，不付费就无法观看"</td></tr><tr><td class="bl">广告相关问题</td><td class="n">21.78%</td><td class="bl">广告数量过多</td><td class="n">6.67%</td><td>观看中频繁插播广告</td><td class="n">4.44%</td><td class="n">10</td><td>观看时广告频繁播出，令人不满，如"广告太多了，让人非常反感，很讨厌"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>启动及切换页面广告多</td><td class="n">2.22%</td><td class="n">5</td><td>启动应用或切换页面时广告时间长、数量多，等待久，"每次打开应用都要看广告才能进去"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">广告时长过长</td><td class="n">7.56%</td><td>单个广告时间长</td><td class="n">4.44%</td><td class="n">10</td><td>每个广告持续时间超出用户可承受范围，如"广告很长，大多要观看 1 分钟，等待操作 15 秒，总共 1 分 20 秒或 1 分 40 秒"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>连续广告总时长久</td><td class="n">3.11%</td><td class="n">7</td><td>选择多个广告累计时长过久，引发用户厌烦，如"连续广告时间长，一连串广告太长，让人没有耐心"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">广告功能异常</td><td class="n">7.56%</td><td>广告无法关闭</td><td class="n">3.56%</td><td class="n">8</td><td>广告无法正常关闭，影响使用，如"想关闭广告却关不掉"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>广告加载异常</td><td class="n">2.67%</td><td class="n">6</td><td>广告加载失败或出现异常情况，如"昨天开始广告一直显示准备中，无法观看"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>广告奖励未兑现</td><td class="n">1.33%</td><td class="n">3</td><td>广告奖励未兑现，如"看了广告后虚拟币没有增加，第二天还自动减少了"</td></tr><tr><td class="bl">内容相关问题</td><td class="n">21.28%</td><td class="bl">内容匮乏</td><td class="n">4.44%</td><td>特定语言内容不足</td><td class="n">2.67%</td><td class="n">6</td><td>特定语言（如日语）的内容较少，无法满足观看需求，如"日语作品太少，一天就看完了"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>新内容更新慢</td><td class="n">1.78%</td><td class="n">4</td><td>新内容推出速度慢，用户等待久，如"等待新视频推出时间太长，无法观看新视频，无观看后续内容，很无趣"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">内容质量欠佳</td><td class="n">13.78%</td><td>剧情老套路</td><td class="n">6.67%</td><td class="n">15</td><td>剧情缺乏新意，大多是套路剧情，如"故事虽然有立意，但剧情相似，容易猜测"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>演技拙劣</td><td class="n">3.56%</td><td class="n">8</td><td>演员演技差，影响观感，如"演员演技差，如漫改大Flash，日语配音也很差，像傻子游戏一样"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>剧情拖沓</td><td class="n">3.56%</td><td class="n">8</td><td>剧情节奏缓慢，占用观看时间多，如"剧情节奏缓慢，搭观感差，但剧情会反转，看到后半段剧情拖沓"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">内容类型单一</td><td class="n">3.08%</td><td>地域题材不丰富</td><td class="n">3.11%</td><td class="n">7</td><td>内容题材集中在某些地区，缺乏多样性，如"全是亚洲题材，没有中南美西班牙语内容，韩中内容过多易看腻"</td></tr><tr><td class="bl">应用性能相关问题</td><td class="n">10.22%</td><td class="bl">稳定性欠佳</td><td class="n">5.33%</td><td>应用闪退</td><td class="n">3.11%</td><td class="n">7</td><td>应用使用过程中出现闪退，如"应用启动后很快闪退，无法播放"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>视频卡顿</td><td class="n">2.22%</td><td class="n">5</td><td>视频播放时出现卡顿，影响观看，如"看广告频繁时也会卡顿，但视频一直显示准备中，无法观看"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">功能故障</td><td class="n">4.89%</td><td>登录问题</td><td class="n">2.67%</td><td class="n">6</td><td>存在登录失败等问题，如"从昨天开始广告准备中无法观看，没有询问的地方，也登录不了"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>广告加载问题</td><td class="n">2.22%</td><td class="n">5</td><td>广告加载问题，如"广告无法正常加载，一直显示准备中，无法观看"</td></tr><tr><td class="bl">其他</td><td class="n">—</td><td class="bl">翻译质量差</td><td class="n">2.67%</td><td>日语翻译质量低</td><td class="n">2.67%</td><td class="n">6</td><td>日语翻译存在错误或质量不佳，影响理解，如"日语翻译很差，内容是校园演出水平的演技和蹩脚翻译"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">自动续费不明</td><td class="n">1.78%</td><td>自动续费规则不明</td><td class="n">1.78%</td><td class="n">4</td><td>自动续费规则不清晰，如"购买了一周会员制 2,000 日元，没有任何地方写明自动更新，也没告知"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">自动更新异常</td><td class="n">0.89%</td><td>自动更新异常</td><td class="n">0.89%</td><td class="n">2</td><td>自动更新出现问题，如"购买一周会员后自动更新计数，结果扣费，很可怕"</td></tr></table></div></details>
+<details><summary>全球 iOS（2025年3月） · 25 行</summary><div class="tblbox"><p class="small">原表为三级结构。付费/广告/内容/性能四大类占比分别为 36.8% / 26.9% / 18.4% / 7.9%。</p><table><tr><th style="width:120px">一级标签</th><th style="width:70px">占比</th><th style="width:110px">二级/子问题</th><th style="width:70px">占比</th><th style="width:150px">三级/具体问题</th><th style="width:70px">占比</th><th style="width:55px">数量</th><th>主要问题描述</th></tr><tr><td class="bl">付费相关问题</td><td class="n">36.8%</td><td class="bl">费用过高</td><td class="n">23.7%</td><td>会员费用高</td><td class="n">13.20%</td><td class="n">250</td><td>用户认为会员费过高，月费或年费价格过高，与所提供服务不匹配，如"17.99 美元一周会员费太贵，没有收到对应价值的服务"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>按集付费贵</td><td class="n">10.50%</td><td class="n">200</td><td>单集付费金额高，结合短剧时长，用户觉得花费不值，像"一集就 1-2 分钟，却要花不少金币"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">付费后体验不佳</td><td class="n">13.2%</td><td>订阅期缩短</td><td class="n">5.30%</td><td class="n">100</td><td>付费购买的订阅时长未达到预期，如"付了一周会员，只用 5 天就不能看了"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>付费解锁内容有限</td><td class="n">6.30%</td><td class="n">120</td><td>付费后可观看的内容少，比如付费后很多推荐剧还是看不了</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>扣费异常</td><td class="n">1.60%</td><td class="n">30</td><td>出现多次扣费，重复扣费或取消后依然扣费的情况，如"明明只买一次，扣了两次钱"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">付费诱导过多</td><td class="n">6.4%</td><td>频繁弹窗提示付费</td><td class="n">5.30%</td><td class="n">100</td><td>观看过程中不断弹出付费窗口，干扰观看，如"看几分钟剧集就弹出付费提示，很烦人"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>点击免费诱导付费</td><td class="n">1.10%</td><td class="n">20</td><td>宣传免费内容实际需付费，误导用户，如"写着免费，点进去要付费解锁"</td></tr><tr><td class="bl">广告相关问题</td><td class="n">26.9%</td><td class="bl">广告过多过频</td><td class="n">21.1%</td><td>观看中频繁插播广告</td><td class="n">13.20%</td><td class="n">250</td><td>看剧时广告频繁弹出，打断剧情连贯性，每看几分钟就播广告，一集被打好多次</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>启动和切换页面广告多</td><td class="n">7.90%</td><td class="n">150</td><td>打开应用或切换页面时广告时间长、数量多，等待久，"每次打开应用都要等很久广告才能进去"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">广告时长过长</td><td class="n">10.5%</td><td>单个广告时间长</td><td class="n">6.30%</td><td class="n">120</td><td>单个广告持续时间长，如超过 1 分钟，用户难接受，"看 30 秒广告要等 1 分钟广告，体验差"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>连续广告总时长久</td><td class="n">4.20%</td><td class="n">80</td><td>选择多个广告累计时长过久，用户厌烦，"连着好几个广告，一长串广告太长"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">广告无法关闭或异常</td><td class="n">7.9%</td><td>广告无法关闭</td><td class="n">3.20%</td><td class="n">60</td><td>广告播放后不能正常关闭，只能强制退出应用，广告一直循环，关不掉</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>广告加载卡顿失败</td><td class="n">2.10%</td><td class="n">40</td><td>广告加载过程中出现卡住、出错或加载不出来，影响观看，如"广告加载卡半天不出来，剧也看不了"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>观看广告无奖励</td><td class="n">2.60%</td><td class="n">50</td><td>按提示观看广告后奖励未兑现，"看了广告后金币没有发放，白看了"</td></tr><tr><td class="bl">内容相关问题</td><td class="n">18.4%</td><td class="bl">故事质量差</td><td class="n">13.2%</td><td>剧情老套无新意</td><td class="n">2.60%</td><td class="n">50</td><td>剧情缺乏新意，"剧情老套，剧情发展容易猜到"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>情节漏洞多</td><td class="n">4.20%</td><td class="n">80</td><td>剧情发展不合逻辑，有明显漏洞，影响观看体验，"剧情前后矛盾，看不下去"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>演技表现差</td><td class="n">2.60%</td><td class="n">50</td><td>演员表演生硬、尴尬，难以代入剧情，"演员演技太尴尬，出戏"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">剧集时长过程</td><td class="n">5.3%</td><td>单集时长过短</td><td class="n">5.30%</td><td class="n">100</td><td>单集时长大多 1-2 分钟或更短，内容碎片化，"一集就几秒，根本不过瘾"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">内容更新慢</td><td class="n">5.3%</td><td>新剧更新没</td><td class="n">5.30%</td><td class="n">100</td><td>新剧推出频率低，用户等待久，"每周就更新几集，等着着急"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">内容筛选不便</td><td class="n">5.3%</td><td>分类不清晰</td><td class="n">4.20%</td><td class="n">80</td><td>内容分类模糊，难以找到想看的类型，"找某类剧，分类里找不到"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>搜索结果不准确</td><td class="n">1.10%</td><td class="n">20</td><td>搜索功能不能精确定位目标内容，结果相关性差，"搜索结果都是不相关的剧"</td></tr><tr><td class="bl">应用性能相关问题</td><td class="n">7.9%</td><td class="bl">稳定性差</td><td class="n">6.3%</td><td>应用崩溃闪退</td><td class="n">4.20%</td><td class="n">80</td><td>使用中应用突然崩溃或闪退，中断观看，"看着突然闪退，得重新加载"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>卡顿现象频繁</td><td class="n">2.10%</td><td class="n">40</td><td>观看时视频卡顿、缓冲，影响观感，"一直卡顿，没法好好看剧"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl">加载速度慢</td><td class="n">2.7%</td><td>应用启动慢</td><td class="n">1.10%</td><td class="n">20</td><td>打开应用花费时长，需要等待很久，"打开应用要等好几秒钟"</td></tr><tr><td class="bl"></td><td class="n"></td><td class="bl"></td><td class="n"></td><td>剧集加载慢</td><td class="n">1.60%</td><td class="n">30</td><td>加载剧集耗时久，不能快速观看，"加载一集要等半天"</td></tr></table></div></details>
+<details><summary>全球安卓（2025年3月） · 9 行</summary><div class="tblbox"><p class="small">原表仅一级分类 + 主要问题描述，无二级/三级细分。下方「摘要」为专题统计，与一级分类口径不同，不参与加总。</p><table><tr><th style="width:120px">一级标签</th><th style="width:70px">占比</th><th style="width:110px">二级/子问题</th><th style="width:70px">占比</th><th style="width:150px">三级/具体问题</th><th style="width:70px">占比</th><th style="width:55px">数量</th><th>主要问题描述</th></tr><tr><td class="bl">付费相关问题</td><td class="n">30.30%</td><td class="bl"></td><td class="n"></td><td>费用过高 / 付费后体验不佳 / 付费诱导过多</td><td class="n"></td><td class="n">930</td><td>1. 费用过高：会员费、按集付费或订阅价格高，相比同类应用无竞争力。2. 付费后体验不佳：订阅期缩短、付费解锁内容有限、扣费异常。3. 付费诱导过多：观看中频繁被提示付费，影响心情。</td></tr><tr><td class="bl">广告相关问题</td><td class="n">26.30%</td><td class="bl"></td><td class="n"></td><td>广告过多过频 / 时长过长 / 功能异常</td><td class="n"></td><td class="n">800</td><td>1. 广告过多过频：观看中广告出现频率高，打断观看。2. 广告时长过长：广告时长超短剧，用户难接受。3. 广告无法关闭或异常：广告循环播放、卡顿或加载失败。</td></tr><tr><td class="bl">内容相关问题</td><td class="n">21.40%</td><td class="bl"></td><td class="n"></td><td>故事质量差 / 剧集时长过短 / 内容更新慢 / 筛选不便</td><td class="n"></td><td class="n">650</td><td>1. 故事质量差：剧情老套、情节有漏洞、演技不佳。2. 剧集时长过短：单集时长 1-2 分钟甚至更短，体验碎片化。3. 内容更新慢：新剧更新速度慢，付费后也难及时看新内容。4. 内容筛选不便：筛选功能不完善，分类不清、搜索结果不准。</td></tr><tr><td class="bl">应用性能相关问题</td><td class="n">11.50%</td><td class="bl"></td><td class="n"></td><td>稳定性 / 加载速度 / 占用资源</td><td class="n"></td><td class="n">350</td><td>1. 稳定性：应用崩溃、闪退、卡顿。2. 加载速度慢：应用启动、剧集及广告加载耗时久。3. 占用资源多：占用手机内存、电量多，致手机变慢、耗电快。</td></tr><tr><td class="bl">易用性</td><td class="n">8.90%</td><td class="bl"></td><td class="n"></td><td>操作不便 / 功能不完善 / 语言支持</td><td class="n"></td><td class="n">270</td><td>1. 操作不便：操作流程不简洁、功能操作复杂。2. 功能不完善：如无离线下载、个人收藏列表等功能。3. 语言支持问题：语言切换有问题，翻译不准确、不流畅。</td></tr><tr><td class="bl">账号</td><td class="n">3.94%</td><td class="bl"></td><td class="n"></td><td>自动订阅扣费 / 无法取消会员</td><td class="n"></td><td class="n">121</td><td>自动订阅扣费、无法取消会员、扣费异常、高额会员费、退款困难</td></tr><tr><td class="bl">设计</td><td class="n">3.74%</td><td class="bl"></td><td class="n"></td><td>翻译质量差 / 字幕错位 / 界面语言</td><td class="n"></td><td class="n">115</td><td>翻译质量差、字幕错误、界面语言默认英语、UI 不友好、字幕显示过快或错位</td></tr><tr><td class="bl">卸载</td><td class="n">1.21%</td><td class="bl"></td><td class="n"></td><td>卸载后仍扣费 / 残留文件</td><td class="n"></td><td class="n">37</td><td>卸载后仍扣费、残留文件、卸载流程复杂</td></tr><tr><td class="bl">稳定性</td><td class="n">0.81%</td><td class="bl"></td><td class="n"></td><td>频繁崩溃 / 白屏重启</td><td class="n"></td><td class="n">25</td><td>频繁崩溃、播放中途闪退、白屏需重启、错误提示（如"网络不稳定"）</td></tr></table></div></details>
+
+<h3>全球安卓 · 摘要专题统计</h3>
+<p class="small">该部分为原表独立摘要区，与上方一级分类口径不同，不参与加总。</p>
+<table>
+  <tr><th style="width:130px">摘要项</th><th style="width:80px">占比</th><th style="width:70px">条数</th><th>主要问题描述</th></tr>
+<tr><td class="bl">优先免费内容</td><td class="n">24.06%</td><td class="n">739</td><td>应用宣传与实际不符，宣传时声称免费，但实际观看时需要付费或观看大量广告，用户感觉受到欺骗。免费观看的内容和时长非常有限，无法满足用户需求，观看少量内容后就需要付费或观看广告才能继续观看。</td></tr><tr><td class="bl">会员费用高</td><td class="n">17.03%</td><td class="n">523</td><td>会员订阅价格过高，与其他类似应用或主流平台相比，性价比极低，用户认为不值。按剧集或章节付费的单价过高，超出用户的心理预期，使得用户在观看完整内容时需要支付高额费用。</td></tr><tr><td class="bl">好的故事筛选</td><td class="n">0.10%</td><td class="n">3</td><td>部分用户认为故事筛选机制存在问题，难以找到自己感兴趣的内容，推荐的故事质量参差不齐，不能满足用户个性化的需求。</td></tr><tr><td class="bl">故事很短</td><td class="n">13.19%</td><td class="n">405</td><td>剧集或视频片段的时长普遍过短，通常只有几十秒到几分钟，剧情发展仓促，用户难以获得完整的观看体验，感觉内容不够充实。</td></tr>
+</table>
+
+<h2>附录：规范标签字典（6 一级 / 24 二级 / 112 三级）</h2>
+<p class="small">沿用 261203 / 261016 两期同一框架。本期图片标签体系较粗（如"费用定价过高""内容量匮乏"），归一映射：付费价格类 → 价格与价值问题；权益兑现类 → 支付与权益问题；广告功能异常 → 广告异常；内容质量/类型/数量 → 故事质量问题 + 内容供给与更新问题；翻译质量 → 内容呈现问题；自动续费 → 扣费与退款问题。完整 6/24/112 字典见前两期报告附录，本期不重复展开。</p>
+
+</div>
+</body>
+</html>
