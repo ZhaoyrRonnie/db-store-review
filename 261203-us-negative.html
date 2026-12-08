@@ -51,6 +51,29 @@
 .wk-tab.on .wk-badge{background:rgba(255,255,255,.24);color:#fff}
 @media(max-width:880px){.wknav-tabs{margin-left:0;width:100%}}
 
+  /* ===== 异常点表格增强 ===== */
+  .abn-table{margin-top:6px}
+  .abn-table th{background:var(--head);font-weight:600;border-bottom:2px solid var(--ink)}
+  .abn-table tbody tr:nth-child(even){background:#fafbfc}
+  .abn-table tbody tr:hover{background:var(--redbg)}
+  .abn-table td{padding:11px 12px;line-height:1.7}
+  .abn-rank{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .abn-rank .pts{margin:0}
+  .abn-rank .lvl{font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+  .lvl.red{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+  .lvl.amber{background:var(--amberbg);color:var(--amber);border:1px solid var(--amber)}
+  .lvl.gray{background:var(--head);color:var(--mute);border:1px solid var(--line)}
+  .abn-title{display:block;font-size:14px;font-weight:700;line-height:1.5}
+  .abn-data .k{display:block;margin:3px 0}
+  .abn-judge{padding:8px 10px 8px 14px;background:var(--panel);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;font-weight:500}
+  .abn-judge .lead{display:block;font-size:11px;font-weight:800;color:var(--red);letter-spacing:.5px;margin-bottom:2px}
+  .abn-judge.hot{background:var(--redbg);border-left-color:var(--red)}
+  .abn-judge.warn{background:var(--amberbg);border-left-color:var(--amber)}
+  .abn-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-right:6px;vertical-align:1px}
+  .abn-tag.red{background:var(--red);color:#fff}
+  .abn-tag.amber{background:var(--amber);color:#fff}
+  .abn-tag.blue{background:var(--blue,#2563eb);color:#fff}
+
 </style>
 </head>
 <body>
@@ -68,41 +91,16 @@
 
 <h2>一、异常点需要关注</h2>
 
-<table>
-  <tr><th style="width:26px">#</th><th style="width:180px">异常点</th><th>关键数据</th><th style="width:240px">判断</th></tr>
-  <tr>
-    <td><span class="pts">1</span></td>
-    <td><b>广告占比逼近 57%，异常时段继续冲高</b></td>
-    <td>全语言：48.94% → <b class="up">56.99%（+8.05pp）</b>；英语：45.80% → <b class="up">53.23%（+7.43pp）</b>。广告+付费合计占全部差评 <b>72.5%–74.8%</b>。</td>
-    <td>广告已是第一大差评源，异常时段的差评涌入几乎全部由广告贡献。治理资源应压倒性投向广告。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">2</span></td>
-    <td><b>增量来自广告密度，不是广告故障</b></td>
-    <td>数量+时长+频次三项合计：英语 <b class="up">+6.33pp</b>、全语言 <b class="up">+8.70pp</b>；广告异常（加载失败/未发奖励）反而 <b class="down">−1.26pp / −1.27pp</b>。TOP3 三级标签：广告数量过多 20.04%、时长过长 15.52%、频次过高 10.92%。</td>
-    <td>用户骂的是"广告太多太长"，不是"广告坏了"。降密度有效，修广告 SDK 对差评帮助有限。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">3</span></td>
-    <td><b>付费占比降 5.7pp，但绝对量仍大</b></td>
-    <td>全语言：23.59% → <b class="down">17.78%（−5.81pp）</b>；英语：26.83% → <b class="down">21.18%（−5.65pp）</b>。主因是"付费解锁门槛过高"降 3.39–3.73pp。付费类所有二级标签均下降。</td>
-    <td>付费不是本轮恶化源。但"门槛过高"仍是全语言问题时段 TOP5（154 条 / 5.80%），属长期存量问题，不能停。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">4</span></td>
-    <td><b>英语端播放异常翻倍</b></td>
-    <td>英语：0.72% → <b class="up">1.81%（+1.09pp）</b>，问题数 8→16；全语言仅 1.05%→1.39%（+0.34pp）。</td>
-    <td>英语端独有异常，与广告变化不同源。优先查该时段版本发布与播放链路崩溃日志。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">5</span></td>
-    <td><b>近 12% 样本无有效归因</b></td>
-    <td>其他类占 13.59%–15.31%，其中"未说明具体问题" 8.72%–9.73%、"正向/中性/无法解读" 2.60%–3.70%。后者明确含正向评论（"我喜欢这个故事"）被计入差评分母。</td>
-    <td>口径有污染，真实占比被稀释。修订口径后需重算全部标签占比。</td>
-  </tr>
+<table class="abn-table">
+<tr><th style="width:26px">#</th><th style="width:180px">异常点</th><th>关键数据</th><th style="width:240px">判断</th></tr>
+<tr><td><div class="abn-rank"><span class="pts">1</span><span class="lvl red">高优先</span></div></td><td><span class="abn-title"><b>广告占比逼近 57%，异常时段继续冲高</b></span></td><td class="abn-data"><span class="k">全语言：48.94% → <b class="up">56.99%（+8.05pp）</b>；英语：45.80% → <b class="up">53.23%（+7.43pp）</b>。</span><span class="k">广告+付费合计占全部差评 <b>72.5%–74.8%</b>。</span></td><td><div class="abn-judge hot"><span class="lead">结论</span><span class="abn-tag red">重点</span>广告已是第一大差评源，异常时段的差评涌入几乎全部由广告贡献。治理资源应压倒性投向广告。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">2</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>增量来自广告密度，不是广告故障</b></span></td><td class="abn-data"><span class="k">数量+时长+频次三项合计：英语 <b class="up">+6.33pp</b>、全语言 <b class="up">+8.70pp</b>；广告异常（加载失败/未发奖励）反而 <b class="down">−1.26pp / −1.27pp</b>。</span><span class="k">TOP3 三级标签：广告数量过多 20.04%、时长过长 15.52%、频次过高 10.92%。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>用户骂的是"广告太多太长"，不是"广告坏了"。降密度有效，修广告 SDK 对差评帮助有限。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">3</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>付费占比降 5.7pp，但绝对量仍大</b></span></td><td class="abn-data"><span class="k">全语言：23.59% → <b class="down">17.78%（−5.81pp）</b>；英语：26.83% → <b class="down">21.18%（−5.65pp）</b>。</span><span class="k">主因是"付费解锁门槛过高"降 3.39–3.73pp。</span><span class="k">付费类所有二级标签均下降。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>付费不是本轮恶化源。但"门槛过高"仍是全语言问题时段 TOP5（154 条 / 5.80%），属长期存量问题，不能停。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">4</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>英语端播放异常翻倍</b></span></td><td class="abn-data"><span class="k">英语：0.72% → <b class="up">1.81%（+1.09pp）</b>，问题数 8→16；全语言仅 1.05%→1.39%（+0.34pp）。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>英语端独有异常，与广告变化不同源。优先查该时段版本发布与播放链路崩溃日志。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">5</span><span class="lvl gray">口径/数据</span></div></td><td><span class="abn-title"><b>近 12% 样本无有效归因</b></span></td><td class="abn-data"><span class="k">其他类占 13.59%–15.31%，其中"未说明具体问题" 8.72%–9.73%、"正向/中性/无法解读" 2.60%–3.70%。</span><span class="k">后者明确含正向评论（"我喜欢这个故事"）被计入差评分母。</span></td><td><div class="abn-judge "><span class="lead">结论</span><span class="abn-tag blue">说明</span>口径有污染，真实占比被稀释。修订口径后需重算全部标签占比。</div></td></tr>
 </table>
 
-<h2>二、如何处理</h2>
+<h2>二、处理建议（仅供参考）</h2>
 
 <table>
   <tr><th style="width:90px">优先级</th><th style="width:130px">对应异常</th><th>动作</th><th style="width:150px">验证指标</th></tr>
