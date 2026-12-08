@@ -51,6 +51,29 @@
 .wk-tab.on .wk-badge{background:rgba(255,255,255,.24);color:#fff}
 @media(max-width:880px){.wknav-tabs{margin-left:0;width:100%}}
 
+  /* ===== 异常点表格增强 ===== */
+  .abn-table{margin-top:6px}
+  .abn-table th{background:var(--head);font-weight:600;border-bottom:2px solid var(--ink)}
+  .abn-table tbody tr:nth-child(even){background:#fafbfc}
+  .abn-table tbody tr:hover{background:var(--redbg)}
+  .abn-table td{padding:11px 12px;line-height:1.7}
+  .abn-rank{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .abn-rank .pts{margin:0}
+  .abn-rank .lvl{font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+  .lvl.red{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+  .lvl.amber{background:var(--amberbg);color:var(--amber);border:1px solid var(--amber)}
+  .lvl.gray{background:var(--head);color:var(--mute);border:1px solid var(--line)}
+  .abn-title{display:block;font-size:14px;font-weight:700;line-height:1.5}
+  .abn-data .k{display:block;margin:3px 0}
+  .abn-judge{padding:8px 10px 8px 14px;background:var(--panel);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;font-weight:500}
+  .abn-judge .lead{display:block;font-size:11px;font-weight:800;color:var(--red);letter-spacing:.5px;margin-bottom:2px}
+  .abn-judge.hot{background:var(--redbg);border-left-color:var(--red)}
+  .abn-judge.warn{background:var(--amberbg);border-left-color:var(--amber)}
+  .abn-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-right:6px;vertical-align:1px}
+  .abn-tag.red{background:var(--red);color:#fff}
+  .abn-tag.amber{background:var(--amber);color:#fff}
+  .abn-tag.blue{background:var(--blue,#2563eb);color:#fff}
+
 </style>
 </head>
 <body>
@@ -68,43 +91,18 @@
 
 <h2>一、异常点需要关注</h2>
 
-<table>
-  <tr><th style="width:26px">#</th><th style="width:180px">异常点</th><th>关键数据</th><th style="width:240px">判断</th></tr>
-  <tr>
-    <td><span class="pts">1</span></td>
-    <td><b>双端问题结构完全相反</b></td>
-    <td>问题全地区：android（n=6,461）广告 <b>50.77%</b>、付费 20.38%；IOS（n=592）付费 <b class="up">50.00%</b>、广告仅 18.75%。iOS 付费高 <b>+29.6pp</b>、广告低 <b>−32pp</b>。正常时段同规律（iOS 付费 48.96% vs android 23.92%）。</td>
-    <td>GP 用户骂广告，iOS 用户骂付费。两端共用一套治理策略等于两头都没治。治理必须分端。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">2</span></td>
-    <td><b>印尼广告密度爆表</b></td>
-    <td>问题时段印尼广告占 <b class="up">72.28%</b>，其中"广告数量过多" <b>57.55%（1,387 条）</b>、时长过长 8.22%、频次过高 3.20%；正常时段广告 51.15%、"数量过多"仅 21.38%（<b class="down">−36.17pp</b>）。</td>
-    <td>三国中印尼最严重，广告数量单项就占全部差评近六成。注意两期样本量 2,410 vs 1,216，幅度大但需结合策略变更时间确认。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">3</span></td>
-    <td><b>虚假免费宣传在问题时段上升</b></td>
-    <td>全地区合计口径（合并两种写法）：问题时段 <b class="up">5.84%</b> vs 正常时段 2.23%，<b>+3.61pp</b>；印尼 0.25% vs 3.78%（下降）；越南 5.56% vs 2.26%（上升）。</td>
-    <td>全地区与越南是话术失实恶化，可直接整改；印尼反而改善，说明问题不在话术。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">4</span></td>
-    <td><b>日本问题不是"广告多"，是"广告坏"</b></td>
-    <td>问题时段日本广告类 50.00%，其中"广告无法加载导致无法继续观看" <b>12.96%（14 条）</b>、"广告内容不适/无法关闭/强制跳转" 7.41%；正常时段"广告无法加载"更高达 18.75%。广告数量过多仅 0.93%。</td>
-    <td>日本的广告技术故障与内容适配问题，跟印尼/越南的密度问题不是同一件事。样本仅 108/112，作趋势参考，但方向明确。</td>
-  </tr>
-  <tr>
-    <td><span class="pts">5</span></td>
-    <td><b>归因缺失在越南最严重</b></td>
-    <td>"未说明具体问题"：越南问题时段 <b class="up">27.78%</b>（35/126）、正常 16.95%；印尼问题时段 12.90%、正常 23.52%；全地区问题时段 10.01%。</td>
-    <td>越南近三成差评无法归因，治理无从下手。需二次标注或回捞原文，否则越南数据不可用于决策。</td>
-  </tr>
+<table class="abn-table">
+<tr><th style="width:26px">#</th><th style="width:180px">异常点</th><th>关键数据</th><th style="width:240px">判断</th></tr>
+<tr><td><div class="abn-rank"><span class="pts">1</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>双端问题结构完全相反</b></span></td><td class="abn-data"><span class="k">问题全地区：android（n=6,461）广告 <b>50.77%</b>、付费 20.38%；IOS（n=592）付费 <b class="up">50.00%</b>、广告仅 18.75%。</span><span class="k">iOS 付费高 <b>+29.6pp</b>、广告低 <b>−32pp</b>。</span><span class="k">正常时段同规律（iOS 付费 48.96% vs android 23.92%）。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>GP 用户骂广告，iOS 用户骂付费。两端共用一套治理策略等于两头都没治。治理必须分端。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">2</span><span class="lvl red">高优先</span></div></td><td><span class="abn-title"><b>印尼广告密度爆表</b></span></td><td class="abn-data"><span class="k">问题时段印尼广告占 <b class="up">72.28%</b>，其中"广告数量过多" <b>57.55%（1,387 条）</b>、时长过长 8.22%、频次过高 3.20%；正常时段广告 51.15%、"数量过多"仅 21.38%（<b class="down">−36.17pp</b>）。</span></td><td><div class="abn-judge hot"><span class="lead">结论</span><span class="abn-tag red">重点</span>三国中印尼最严重，广告数量单项就占全部差评近六成。注意两期样本量 2,410 vs 1,216，幅度大但需结合策略变更时间确认。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">3</span><span class="lvl red">高优先</span></div></td><td><span class="abn-title"><b>虚假免费宣传在问题时段上升</b></span></td><td class="abn-data"><span class="k">全地区合计口径（合并两种写法）：问题时段 <b class="up">5.84%</b> vs 正常时段 2.23%，<b>+3.61pp</b>；印尼 0.25% vs 3.78%（下降）；越南 5.56% vs 2.26%（上升）。</span></td><td><div class="abn-judge hot"><span class="lead">结论</span><span class="abn-tag red">重点</span>全地区与越南是话术失实恶化，可直接整改；印尼反而改善，说明问题不在话术。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">4</span><span class="lvl amber">需关注</span></div></td><td><span class="abn-title"><b>日本问题不是"广告多"，是"广告坏"</b></span></td><td class="abn-data"><span class="k">问题时段日本广告类 50.00%，其中"广告无法加载导致无法继续观看" <b>12.96%（14 条）</b>、"广告内容不适/无法关闭/强制跳转" 7.41%；正常时段"广告无法加载"更高达 18.75%。</span><span class="k">广告数量过多仅 0.93%。</span></td><td><div class="abn-judge warn"><span class="lead">结论</span><span class="abn-tag amber">纠偏</span>日本的广告技术故障与内容适配问题，跟印尼/越南的密度问题不是同一件事。样本仅 108/112，作趋势参考，但方向明确。</div></td></tr>
+<tr><td><div class="abn-rank"><span class="pts">5</span><span class="lvl gray">口径/数据</span></div></td><td><span class="abn-title"><b>归因缺失在越南最严重</b></span></td><td class="abn-data"><span class="k">"未说明具体问题"：越南问题时段 <b class="up">27.78%</b>（35/126）、正常 16.95%；印尼问题时段 12.90%、正常 23.52%；全地区问题时段 10.01%。</span></td><td><div class="abn-judge "><span class="lead">结论</span><span class="abn-tag blue">说明</span>越南近三成差评无法归因，治理无从下手。需二次标注或回捞原文，否则越南数据不可用于决策。</div></td></tr>
 </table>
 
 <div class="box"><b>不属于异常：</b>广告大类全地区 48.08%（问题）vs 50.25%（正常）、付费 22.87% vs 26.74%，两者在问题时段均<b>小幅下降</b>，不是本轮恶化源。真正的恶化在印尼广告密度和全地区话术失实。</div>
 
-<h2>二、如何处理</h2>
+<h2>二、处理建议（仅供参考）</h2>
 
 <table>
   <tr><th style="width:90px">优先级</th><th style="width:130px">对应异常</th><th>动作</th><th style="width:150px">验证指标</th></tr>
